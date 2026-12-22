@@ -1,0 +1,93 @@
+# Collects the files pinned in mods.json, checks them against their SHA-256 and publishes them as one
+# release of this repository, named by "release" in mods.json.
+#
+# The mods are only downloaded, hashed and uploaded: nothing in them is unpacked or run, and no
+# third-party action is used, so nothing but this file runs with the write token.
+name: mirror
+
+on:
+  push:
+    branches: [master]
+
+permissions: {}
+
+# Two runs must not create the same release at once.
+concurrency:
+  group: mirror
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write # creates the release and its tag
+      actions: read # downloads build artifacts
+    steps:
+      - name: Check out the pushed commit
+        run: |
+          git init -q repo
+          git -C repo fetch -q --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git -C repo checkout -q FETCH_HEAD
+
+      - name: Collect the pinned files and check them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          mkdir release
+          # The values become parts of URLs, paths and a tag, so only the expected characters pass.
+          jq -e '(.release | test("^bs[0-9.]+-r[1-9][0-9]*$")) and (.mods | length > 0) and all(.mods[];
+              (.source | test("^https://github[.]com/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+/(releases/tag/[A-Za-z0-9._-]+|actions/runs/[0-9]+/artifacts/[0-9]+)$"))
+              and (.file | test("^[A-Za-z0-9][A-Za-z0-9.+_-]*[.]zip$")) and (.sha256 | test("^[0-9a-f]{64}$")))' \
+            repo/mods.json > /dev/null || fail "mods.json has an unexpected value"
+          jq -r '.mods[] | [.source, .file, .sha256] | @tsv' repo/mods.json > mods.tsv
+          while IFS=$'\t' read -r source file sha256 <&3; do
+            case $source in
+              */releases/tag/*)
+                curl -fsSL --proto '=https' --proto-redir '=https' --retry 3 -o "release/$file" \
+                  "${source/\/releases\/tag\//\/releases\/download\/}/$file" ;;
+              # A build artifact: only the API serves it, and only until it expires.
+              *) gh api "repos/$(cut -d/ -f4,5 <<< "$source")/actions/artifacts/${source##*/}/zip" > "release/$file" ;;
+            esac
+            echo "$sha256  release/$file" | sha256sum -c - ||
+              fail "$file is not the pinned file: the original changed, or the pin is wrong"
+            # People read the README, so its table must show the same pins.
+            grep -qF "$sha256" repo/README.md || fail "README.md doesn't list the SHA-256 of $file"
+          done 3< mods.tsv
+          cp repo/licenses/* release/
+          (cd release && sha256sum -- * > ../SHA256SUMS && mv ../SHA256SUMS .)
+          cat release/SHA256SUMS
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          fail() { echo "::error::$1"; exit 1; }
+          release=$(jq -r .release repo/mods.json)
+          game=$(jq -r .gameVersion repo/mods.json)
+          published() {
+            gh api "repos/$GITHUB_REPOSITORY/releases/tags/$release" \
+              --jq '.assets[] | "\(.digest | ltrimstr("sha256:"))  \(.name)"' | LC_ALL=C sort
+          }
+          (cd release && sha256sum -- *) | LC_ALL=C sort > expected.txt
+          # A published release never changes. Other files need a new "release" name.
+          tag=$(git ls-remote --tags "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git" "refs/tags/$release") || fail "can't list the tags"
+          if [ -n "$tag" ]; then
+            published > published.txt
+            diff expected.txt published.txt || fail "$release exists with other files: raise \"release\" in mods.json"
+            echo "$release is already published with these files"
+            exit 0
+          fi
+          {
+            echo "Unmodified copies of mod files for Beat Saber $game. See the README for what this is."
+            echo
+            jq -r '.mods[] | "- \(.name) \(.version), from \(.source)"' repo/mods.json
+          } > notes.md
+          gh release create "$release" release/* -R "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "Beat Saber $game mods, ${release##*-}" --notes-file notes.md
+          published > published.txt
+          diff expected.txt published.txt || fail "the published files differ from the checked ones"

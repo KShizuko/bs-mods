@@ -1,0 +1,48 @@
+{
+  "gameVersion": "1.44.1",
+  "release": "bs1.44.1-r1",
+  "mods": [
+    {
+      "name": "CustomJSONData",
+      "version": "2.7.1",
+      "source": "https://github.com/Aeroluna/CustomJSONData/releases/tag/v2.7.1",
+      "file": "CustomJSONData-2.7.1+1.44.1-bs1.44.1-a7e346a.zip",
+      "sha256": "9bc84c9fa926654eae95de80d6c9d3fc2b892f5e929085e7ac049d344fa864c1"
+    },
+    {
+      "name": "Heck",
+      "version": "1.8.4",
+      "source": "https://github.com/Aeroluna/Heck/releases/tag/v2026-11-25",
+      "file": "Heck-1.8.4+1.44.1-bs1.44.1-4716c4d.zip",
+      "sha256": "d185ff7e255b612b61d309540a166522fc1df1b7f8dfc2addec9bc514fbbdd8c"
+    },
+    {
+      "name": "Chroma",
+      "version": "2.9.23",
+      "source": "https://github.com/Aeroluna/Heck/releases/tag/v2026-11-25",
+      "file": "Chroma-2.9.23+1.44.1-bs1.44.1-4716c4d.zip",
+      "sha256": "9259c201dcc33b8c8fee8ad8df848c0b2eae9d2330ad24b22076be4259623140"
+    },
+    {
+      "name": "NoodleExtensions",
+      "version": "1.7.22",
+      "source": "https://github.com/Aeroluna/Heck/releases/tag/v2026-11-25",
+      "file": "NoodleExtensions-1.7.22+1.44.1-bs1.44.1-4716c4d.zip",
+      "sha256": "d97fd3098ab37d14485d6c223423c9561780c1feb1710c85755c2b8ef1759f51"
+    },
+    {
+      "name": "BeatLeader",
+      "version": "0.10.666",
+      "source": "https://github.com/BeatLeader/beatleader-mod/releases/tag/v0.10.666",
+      "file": "BeatLeader-0.10.666-1.42.0-1.44.1.zip",
+      "sha256": "918ee8d89ddfa89e73f9ec59872a63a95dd80c0af61c69b7dec6a6ed54c4d981"
+    },
+    {
+      "name": "PlaylistManager",
+      "version": "1.7.3 (test build for 1.41.1)",
+      "source": "https://github.com/rithik-b/PlaylistManager/actions/runs/50717486916/artifacts/17403121483",
+      "file": "PlaylistManager-v1.7.3+bs.1.41.1.git.sha.c92537c42e2145cb3ce504b80d242ac59e10962e.zip",
+      "sha256": "7af5c8b1bdd447b40dcc7016f17b8d25a804ac4eea782bf55986eb973207216e"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+PlaylistManager-v1.7.3+bs.1.41.1.git.sha.c92537c42e2145cb3ce504b80d242ac59e10962e.zip contains
+PlaylistManager 1.7.3, licensed under the GNU GPL version 3 (PlaylistManager-LICENSE.txt).
+
+Its corresponding source is next to it, in PlaylistManager-c92537c4-source.tar.gz: the repository at that
+commit without the Guides and img folders (guides and screenshots, not used by the build). The original is at:
+https://github.com/rithik-b/PlaylistManager/tree/c92537c42e2145cb3ce504b80d242ac59e10962e

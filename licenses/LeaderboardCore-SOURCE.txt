@@ -1,0 +1,5 @@
+BeatLeader's zip (BeatLeader-0.10.666-1.42.0-1.44.1.zip) contains LeaderboardCore 1.7.0
+(Plugins/LeaderboardCore.dll), licensed under the GNU GPL version 3 (LeaderboardCore-LICENSE.txt).
+
+Its corresponding source is available at no charge at:
+https://github.com/BeatLeader/LeaderboardCore/tree/fde76eee68925f95786bc6aa51c7ead43c1fa9d7
