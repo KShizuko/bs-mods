@@ -16,7 +16,6 @@ pinned by its SHA-256 in [mods.json](mods.json).
 | Chroma | 2.9.23 | [Aeroluna/Heck v2026-11-25](https://github.com/Aeroluna/Heck/releases/tag/v2026-11-25) | MIT |
 | NoodleExtensions | 1.7.22 | [Aeroluna/Heck v2026-11-25](https://github.com/Aeroluna/Heck/releases/tag/v2026-11-25) | MIT |
 | BeatLeader | 0.10.666 | [BeatLeader/beatleader-mod v0.10.666](https://github.com/BeatLeader/beatleader-mod/releases/tag/v0.10.666) | MIT; bundled libraries: see below |
-| PlaylistManager | 1.7.3, **unreleased test build** | [rithik-b/PlaylistManager, build of c92537c4](https://github.com/rithik-b/PlaylistManager/actions/runs/50717486916) | GPL-3.0 |
 
 | File | SHA-256 |
 |---|---|
@@ -25,10 +24,8 @@ pinned by its SHA-256 in [mods.json](mods.json).
 | `Chroma-2.9.23+1.44.1-bs1.44.1-4716c4d.zip` | `9259c201dcc33b8c8fee8ad8df848c0b2eae9d2330ad24b22076be4259623140` |
 | `NoodleExtensions-1.7.22+1.44.1-bs1.44.1-4716c4d.zip` | `d97fd3098ab37d14485d6c223423c9561780c1feb1710c85755c2b8ef1759f51` |
 | `BeatLeader-0.10.666-1.42.0-1.44.1.zip` | `918ee8d89ddfa89e73f9ec59872a63a95dd80c0af61c69b7dec6a6ed54c4d981` |
-| `PlaylistManager-v1.7.3+bs.1.41.1.git.sha.c92537c42e2145cb3ce504b80d242ac59e10962e.zip` | `7af5c8b1bdd447b40dcc7016f17b8d25a804ac4eea782bf55986eb973207216e` |
 
-PlaylistManager has no official release for this game version yet. The file is an unreleased test build for
-1.41.1 from the project's own public build. The original expires on 2027-03-21.
+PlaylistManager is pending an official release for this game version.
 
 ### Libraries in BeatLeader's zip
 
@@ -57,16 +54,14 @@ installs them from its mod list and there is no need for a copy here:
 | SiraLocalizer (optional) | 2.1.0 | translations, and a font for Japanese song titles |
 | BS Utils | 1.14.3 | library, needed by BeatLeader |
 | System.IO.Compression, System.IO.Compression.FileSystem | 4.6.57, 4.7.3056 | libraries, needed by BeatLeader |
-| BeatSaberPlaylistsLib, BeatSaverSharp | 1.7.2, 3.4.5 | libraries, needed by PlaylistManager |
 
 BSManager adds the libraries these need in turn.
 
 ## Install
 
-1. In BSManager, install BSIPA and the mods these need from its mod list: SongCore, SiraUtil and BSML, for
-   BeatLeader also BS Utils, System.IO.Compression and System.IO.Compression.FileSystem, and for
-   PlaylistManager also BeatSaberPlaylistsLib and BeatSaverSharp. BSIPA doesn't load a mod whose
-   dependencies are missing.
+1. In BSManager, install BSIPA and the mods these need from its mod list: SongCore, SiraUtil and BSML, and
+   for BeatLeader also BS Utils, System.IO.Compression and System.IO.Compression.FileSystem. BSIPA
+   doesn't load a mod whose dependencies are missing.
 2. Download the zips from the [release page](../../releases/latest) and compare their SHA-256 with the
    table above: `sha256sum <file>` on Linux, `Get-FileHash <file>` in PowerShell.
 3. Drop the zips into BSManager's **Mods** tab without unpacking them, then start the game once.

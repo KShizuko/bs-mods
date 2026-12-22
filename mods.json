@@ -1,6 +1,6 @@
 {
   "gameVersion": "1.44.1",
-  "release": "bs1.44.1-r1",
+  "release": "bs1.44.1-r2",
   "mods": [
     {
       "name": "CustomJSONData",
@@ -36,13 +36,6 @@
       "source": "https://github.com/BeatLeader/beatleader-mod/releases/tag/v0.10.666",
       "file": "BeatLeader-0.10.666-1.42.0-1.44.1.zip",
       "sha256": "918ee8d89ddfa89e73f9ec59872a63a95dd80c0af61c69b7dec6a6ed54c4d981"
-    },
-    {
-      "name": "PlaylistManager",
-      "version": "1.7.3 (test build for 1.41.1)",
-      "source": "https://github.com/rithik-b/PlaylistManager/actions/runs/50717486916/artifacts/17403121483",
-      "file": "PlaylistManager-v1.7.3+bs.1.41.1.git.sha.c92537c42e2145cb3ce504b80d242ac59e10962e.zip",
-      "sha256": "7af5c8b1bdd447b40dcc7016f17b8d25a804ac4eea782bf55986eb973207216e"
     }
   ]
 }
